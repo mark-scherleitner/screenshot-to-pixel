@@ -1,0 +1,554 @@
+/* ==========================================================================
+   FOCUS — "Frosted Neumorphism" design system
+   Every visual value lives in :root below. Components only use these tokens.
+
+   COMPONENT MAP (class → what it uses)
+   --------------------------------------------------------------------------
+   Button      .btn + .btn-primary | .btn-secondary | .btn-ghost | .btn-on-dark
+               raised: --shadow-1 + --inner-highlight; hover: translateY(-1px) + --shadow-2;
+               active: translateY(1px) + --shadow-pressed. Round: .btn-round (+ .btn-round-lg),
+               shimmer via .btn-shimmer::after (animation: shimmer).
+   Chip        .chip (+ .chip-plus | .chip-minus | .is-active) — --surface-raised, --shadow-1.
+   TaskCard    .task-card (+ .is-done | .is-active) — --surface, --blur-glass, --shadow-1,
+               hover: translateY(-2px) + --shadow-2. Checkbox: .checkbox(.is-checked),
+               animation: check-pop. Done row: opacity --done-opacity + translateX(--done-shift).
+               North Star bead: .ns-dot (uses --ns set inline to --ns-1/2/3).
+   DayRing     .day-ring (recessed well, --shadow-inset) > svg .ring-track / .ring-arc
+               (filter drop-shadow --accent-glow) > .day-ring-core (raised disc, --shadow-2).
+   FocusPod    .glass.focus-pod (--shadow-3) > .dial (recessed, --shadow-inset) > svg .dial-tick,
+               .ring-arc > .timer (tabular-nums) ; .btn-round.btn-primary.btn-shimmer.
+   NorthStarCard .glass.ns-card > .ns-emblem, .progress-track > .progress-fill, .mini-bar.
+   First Move  .hero-card — --hero-from/--hero-to gradient, --hero-border, --hero-glow.
+   Focus screen .focus-ambient (animation: breathe --duration-breathe), .focus-ring,
+               .timer-huge, .pill-check(.is-checked), .fade-chrome(.is-hidden), .toggle.
+   Surfaces    .glass (--surface, --blur-glass, --inner-highlight, --shadow-2),
+               .glass-raised (--surface-raised, --shadow-3), .well (--surface-sunken, --shadow-inset).
+   ========================================================================== */
+
+:root {
+  /* ---- colour: background ---- */
+  --bg-from: #ebf0f6;
+  --bg-to: #dde6f0;
+  --bg-blob-blue: rgba(150, 196, 240, 0.55);
+  --bg-blob-white: rgba(255, 255, 255, 0.95);
+  --bg-blob-lilac: rgba(190, 196, 236, 0.4);
+
+  /* ---- colour: surfaces (glass) ---- */
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-raised: rgba(255, 255, 255, 0.8);
+  --surface-sunken: rgba(208, 220, 234, 0.55);
+  --surface-border: rgba(255, 255, 255, 0.7);
+  --hairline: rgba(96, 122, 152, 0.16);
+
+  /* ---- colour: text ---- */
+  --text: #1b2430;
+  --text-muted: #55637a;
+  --text-on-accent: #ffffff;
+
+  /* ---- colour: accent + status ---- */
+  --accent: #5b9bd5;
+  --accent-strong: #2f6fb0;
+  --accent-soft: rgba(91, 155, 213, 0.14);
+  --accent-glow: rgba(91, 155, 213, 0.5);
+  --accent-gradient: linear-gradient(180deg, #5b9bd5 0%, #3f7fc0 100%);
+  --success: #2f8f78;
+  --success-soft: rgba(47, 143, 120, 0.13);
+  --danger: #c2505c;
+  --danger-soft: rgba(194, 80, 92, 0.12);
+
+  /* ---- colour: North Stars ---- */
+  --ns-1: #5fa3dc;
+  --ns-2: #4fb0a8;
+  --ns-3: #948dd6;
+
+  /* ---- colour: hero card (the only dark card) ---- */
+  --hero-from: #232b36;
+  --hero-to: #181f28;
+  --hero-border: rgba(130, 185, 255, 0.22);
+  --hero-glow: 0 18px 48px -12px rgba(91, 155, 213, 0.5);
+  --hero-text: #f2f6fb;
+  --hero-text-muted: #a9b8cc;
+  --hero-surface: rgba(255, 255, 255, 0.08);
+
+  /* ---- elevation: contact shadow + ambient shadow ---- */
+  --shadow-1: 0 1px 2px rgba(40, 62, 92, 0.14), 0 6px 16px -6px rgba(72, 104, 144, 0.22);
+  --shadow-2: 0 2px 4px rgba(40, 62, 92, 0.12), 0 16px 36px -12px rgba(72, 104, 144, 0.3);
+  --shadow-3: 0 3px 6px rgba(40, 62, 92, 0.12), 0 32px 64px -20px rgba(64, 98, 140, 0.4);
+  --shadow-pressed: 0 1px 1px rgba(40, 62, 92, 0.18), 0 2px 6px -2px rgba(72, 104, 144, 0.2);
+  --shadow-inset: inset 0 2px 5px rgba(52, 78, 110, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-accent: 0 2px 4px rgba(34, 78, 128, 0.3), 0 12px 26px -8px rgba(91, 155, 213, 0.6);
+  --inner-highlight: rgba(255, 255, 255, 0.75);
+  --inner-highlight-shadow: inset 0 1px 0 var(--inner-highlight);
+  --focus-ring: 0 0 0 3px rgba(91, 155, 213, 0.45);
+
+  /* ---- shape ---- */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+  --blur-glass: 22px;
+
+  /* ---- typography (never below 10px) ---- */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display: clamp(2.25rem, 4vw, 3rem);
+  --text-title: 1.375rem;
+  --text-heading: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-label: 0.6875rem;
+  --text-timer: 2.375rem;
+  --text-timer-huge: clamp(2.25rem, min(10vw, 4.6vh), 4.75rem);
+  --weight-regular: 500;
+  --weight-medium: 600;
+  --weight-bold: 800;
+  --tracking-label: 0.12em;
+  --tracking-tight: -0.02em;
+
+  /* ---- spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 260ms;
+  --duration-slow: 600ms;
+  --duration-breathe: 10s;
+  --duration-shimmer: 4s;
+  --lift-sm: -1px;
+  --lift-md: -2px;
+  --press: 1px;
+  --done-opacity: 0.62;
+  --done-shift: 6px;
+}
+
+/* ---------- page ---------- */
+.app-bg {
+  position: relative;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg-from), var(--bg-to));
+}
+.app-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 36rem at 18% 12%, var(--bg-blob-white), transparent 62%),
+    radial-gradient(52rem 40rem at 78% 28%, var(--bg-blob-blue), transparent 64%),
+    radial-gradient(44rem 34rem at 40% 96%, var(--bg-blob-lilac), transparent 66%);
+}
+.app-bg > * {
+  position: relative;
+}
+
+/* ---------- type ---------- */
+.t-display { font-size: var(--text-display); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1.05; }
+.t-title { font-size: var(--text-title); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1.2; }
+.t-heading { font-size: var(--text-heading); font-weight: var(--weight-medium); line-height: 1.3; }
+.t-body { font-size: var(--text-body); }
+.t-small { font-size: var(--text-small); }
+.t-label { font-size: var(--text-label); font-weight: var(--weight-bold); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.c-muted { color: var(--text-muted); }
+.c-accent { color: var(--accent-strong); }
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+/* ---------- surfaces ---------- */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.3);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-2);
+}
+.glass-raised {
+  background: var(--surface-raised);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-3);
+}
+.well {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-inset);
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  background: var(--surface);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.3);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-1);
+}
+.wordmark-bead {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 32% 28%, var(--bg-blob-white), var(--accent) 58%, var(--accent-strong));
+  box-shadow: var(--inner-highlight-shadow), 0 0 12px var(--accent-glow), var(--shadow-1);
+}
+.nav-tab {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out), background var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.is-active {
+  color: var(--text);
+  background: var(--surface-raised);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-1);
+}
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out);
+}
+.btn:hover { transform: translateY(var(--lift-sm)); }
+.btn:active { transform: translateY(var(--press)); }
+.btn:focus-visible, .nav-tab:focus-visible, .checkbox:focus-visible, .pill-check:focus-visible, .chip:focus-visible, .toggle:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.btn-primary {
+  color: var(--text-on-accent);
+  background: var(--accent-gradient);
+  border: 1px solid var(--accent-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), var(--shadow-accent);
+}
+.btn-primary:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-pressed); }
+.btn-secondary {
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-1);
+}
+.btn-secondary:hover { box-shadow: var(--inner-highlight-shadow), var(--shadow-2); }
+.btn-secondary:active { box-shadow: var(--inner-highlight-shadow), var(--shadow-pressed); }
+.btn-ghost { color: var(--accent-strong); background: transparent; }
+.btn-ghost:hover { background: var(--accent-soft); }
+.btn-on-dark {
+  color: var(--hero-text);
+  background: var(--hero-surface);
+  border: 1px solid var(--hero-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.btn-round { width: 52px; height: 52px; padding: 0; flex-shrink: 0; }
+.btn-round-sm { width: 36px; height: 36px; padding: 0; flex-shrink: 0; }
+.btn-round-lg { width: 84px; height: 84px; padding: 0; flex-shrink: 0; }
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: shimmer var(--duration-shimmer) linear infinite;
+}
+.kbd {
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+}
+
+/* ---------- Chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-1);
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+button.chip { cursor: pointer; }
+button.chip:hover { transform: translateY(var(--lift-sm)); }
+button.chip:active { transform: translateY(var(--press)); box-shadow: var(--shadow-pressed); }
+.chip-plus { color: var(--success); background: var(--success-soft); }
+.chip-minus { color: var(--danger); background: var(--danger-soft); }
+.chip.is-active { color: var(--text-on-accent); background: var(--accent-gradient); border-color: var(--accent-strong); box-shadow: var(--shadow-accent); }
+
+/* ---------- TaskCard ---------- */
+.task-card {
+  background: var(--surface);
+  backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-1);
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), opacity var(--duration-slow) var(--ease-out), background var(--duration-base) var(--ease-out);
+}
+.task-card:hover { transform: translateY(var(--lift-md)); box-shadow: var(--inner-highlight-shadow), var(--shadow-2); background: var(--surface-raised); }
+.task-card.is-active { border-color: var(--accent); box-shadow: var(--inner-highlight-shadow), var(--shadow-2), 0 0 0 3px var(--accent-soft); }
+.task-card.is-done { opacity: var(--done-opacity); transform: translateX(var(--done-shift)); box-shadow: var(--inner-highlight-shadow), var(--shadow-pressed); }
+.task-card.is-done .task-title { text-decoration: line-through; text-decoration-color: var(--text-muted); }
+.checkbox {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: transparent;
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.checkbox.is-checked {
+  color: var(--text-on-accent);
+  background: var(--accent-gradient);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 12px var(--accent-glow);
+  animation: check-pop var(--duration-base) var(--ease-out);
+}
+.ns-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 32% 28%, var(--bg-blob-white), var(--ns) 60%);
+  box-shadow: 0 0 8px var(--ns), inset 0 -1px 1px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- First Move hero ---------- */
+.hero-card {
+  color: var(--hero-text);
+  background: linear-gradient(150deg, var(--hero-from), var(--hero-to));
+  border: 1px solid var(--hero-border);
+  border-radius: var(--radius-xl);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--shadow-2), var(--hero-glow);
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(28rem 16rem at 100% 0%, var(--accent-glow), transparent 65%);
+  opacity: 0.55;
+}
+.hero-card > * { position: relative; }
+.hero-muted { color: var(--hero-text-muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  color: var(--hero-text);
+  background: var(--hero-surface);
+  border: 1px solid var(--hero-border);
+}
+
+/* ---------- rings (DayRing, dial, focus ring) ---------- */
+.day-ring {
+  position: relative;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+  flex-shrink: 0;
+}
+.day-ring svg, .dial svg, .focus-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.ring-track { fill: none; stroke: var(--surface-raised); }
+.ring-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--accent-glow)) drop-shadow(0 0 14px var(--accent-glow));
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-out);
+}
+.day-ring-core {
+  position: absolute;
+  inset: 22%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-radius: var(--radius-full);
+  background: linear-gradient(160deg, var(--bg-blob-white), var(--surface-raised));
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-2);
+}
+
+/* ---------- FocusPod ---------- */
+.dial {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+}
+.dial-tick { stroke: var(--text-muted); stroke-width: 1; opacity: 0.45; }
+.dial-tick.is-major { stroke-width: 1.6; opacity: 0.8; }
+.dial-core {
+  position: absolute;
+  inset: 13%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-radius: var(--radius-full);
+  background: linear-gradient(160deg, var(--bg-blob-white), var(--surface-raised));
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-2);
+}
+.timer { font-size: var(--text-timer); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1; }
+.status-dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--text-muted); }
+.status-dot.is-live { background: var(--success); box-shadow: 0 0 10px var(--success); }
+
+/* ---------- NorthStarCard ---------- */
+.ns-emblem {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  color: var(--text-on-accent);
+  background: radial-gradient(circle at 30% 22%, var(--bg-blob-white), var(--ns) 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(0, 0, 0, 0.12), 0 10px 22px -8px var(--ns);
+}
+.progress-track { height: 12px; border-radius: var(--radius-full); background: var(--surface-sunken); box-shadow: var(--shadow-inset); overflow: hidden; }
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(180deg, var(--bg-blob-white) -60%, var(--ns, var(--accent)) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 12px var(--ns, var(--accent));
+  transition: width var(--duration-slow) var(--ease-out);
+}
+.mini-bar {
+  flex: 1;
+  min-height: 6px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--bg-blob-white) -80%, var(--ns, var(--accent)) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), var(--shadow-1);
+}
+.mini-bar.is-dim { opacity: 0.45; }
+
+/* ---------- Focus screen ---------- */
+.focus-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 46rem at 50% 42%, var(--bg-blob-white), transparent 60%),
+    radial-gradient(60rem 44rem at 22% 80%, var(--bg-blob-blue), transparent 62%),
+    radial-gradient(56rem 44rem at 82% 14%, var(--bg-blob-lilac), transparent 62%);
+  animation: breathe var(--duration-breathe) ease-in-out infinite;
+}
+.focus-ring {
+  position: relative;
+  width: min(78vw, 440px, 40vh);
+  min-width: 260px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+}
+.focus-ring .dial-core { inset: 9%; box-shadow: var(--inner-highlight-shadow), var(--shadow-3); backdrop-filter: blur(var(--blur-glass)); }
+.timer-huge { font-size: var(--text-timer-huge); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1; }
+.pill-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 16px 8px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-1);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
+.pill-check:hover { transform: translateY(var(--lift-sm)); box-shadow: var(--inner-highlight-shadow), var(--shadow-2); }
+.pill-check:active { transform: translateY(var(--press)); box-shadow: var(--shadow-pressed); }
+.pill-check.is-checked { color: var(--text-muted); background: var(--surface-sunken); box-shadow: var(--shadow-inset); text-decoration: line-through; }
+.fade-chrome { transition: opacity var(--duration-slow) var(--ease-out); }
+.fade-chrome.is-hidden { opacity: 0; pointer-events: none; }
+.toggle {
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-out);
+}
+.toggle::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-1);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.toggle.is-on { background: var(--accent); }
+.toggle.is-on::after { transform: translateX(16px); }
+
+/* ---------- misc ---------- */
+.divider { height: 1px; background: var(--hairline); }
+.rating-dot {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--inner-highlight-shadow), var(--shadow-1);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+.rating-dot:hover { transform: translateY(var(--lift-sm)); }
+.rating-dot:active { transform: translateY(var(--press)); }
+.rating-dot.is-active { color: var(--text-on-accent); background: var(--accent-gradient); border-color: var(--accent-strong); box-shadow: var(--shadow-accent); }
+
+/* ---------- keyframes ---------- */
+@keyframes check-pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes shimmer { 0% { background-position: 130% 0; } 60%, 100% { background-position: -130% 0; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.08); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .btn:hover, .btn:active, .task-card:hover, .task-card.is-done, .pill-check:hover, .pill-check:active, .chip:hover, .rating-dot:hover { transform: none; }
+}

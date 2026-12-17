@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Every visual value (colours, shadows, radii, blur, fonts, sizes, motion) is a CSS variable in `:root` of `src/index.css`, and component looks are classes in that same file; components never hard-code them. Why: the file is handed over and copied into another app as the single source of the design.
+- `src/styles.css` only imports `src/index.css` and maps its variables onto Tailwind names; use Tailwind utilities for layout only. Why: keeps the handover file self-contained.
+- App state is front-end only with demo data in `src/lib/focus-data.ts` and `src/lib/focus-store.tsx`; no backend or sign-in. Why: this project is a design sandbox.
