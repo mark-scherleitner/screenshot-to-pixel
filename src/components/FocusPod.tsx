@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Check, Maximize2, Pause, Play } from "lucide-react";
-import type { CSSProperties } from "react";
 import { Button } from "./Button";
 import { TimerDial } from "./TimerDial";
 import { cn } from "@/lib/utils";
-import { formatTime, NORTH_STARS, starVar } from "@/lib/focus-data";
+import { formatTime, NORTH_STARS } from "@/lib/focus-data";
+import { starImage } from "@/lib/focus-images";
 import { useFocus } from "@/lib/focus-store";
 
 export function FocusPod() {
@@ -12,7 +12,7 @@ export function FocusPod() {
   const star = activeTask ? NORTH_STARS.find((s) => s.id === activeTask.starId) : undefined;
 
   return (
-    <aside className="glass glass-raised focus-pod flex flex-col items-center gap-5 p-6 text-center">
+    <aside className="focus-pod flex flex-col items-center gap-5 p-6 text-center">
       <div className="flex w-full items-center justify-between">
         <span className="t-label c-muted">Focus Pod</span>
         <span className="inline-flex items-center gap-2 t-label c-muted">
@@ -25,7 +25,7 @@ export function FocusPod() {
         <h2 className="t-title truncate">{activeTask ? activeTask.title : "Nothing active"}</h2>
         {activeTask && star ? (
           <p className="mt-1 inline-flex items-center gap-2 t-small c-muted">
-            <span className="ns-dot" style={{ "--ns": starVar(star.id) } as CSSProperties} />
+            <img src={starImage(star.id)} alt="" width={20} height={20} className="ns-icon" />
             {star.name}
           </p>
         ) : (
@@ -35,7 +35,7 @@ export function FocusPod() {
 
       <TimerDial seconds={seconds} className="dial">
         <div>
-          <div className="timer tnum" role="timer" aria-label="Stopwatch">
+          <div className="timer" role="timer" aria-label="Stopwatch">
             {formatTime(seconds)}
           </div>
           <div className="t-label c-muted mt-2">Elapsed</div>
@@ -44,9 +44,8 @@ export function FocusPod() {
 
       <div className="flex items-center gap-4">
         <Button
-          variant="primary"
+          variant="signal"
           shape="round"
-          shimmer
           aria-label={running ? "Pause" : "Start"}
           disabled={!activeTask}
           onClick={toggleRunning}
@@ -54,7 +53,7 @@ export function FocusPod() {
           {running ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}
         </Button>
         <Button variant="secondary" disabled={!activeTask} onClick={completeActive}>
-          <Check size={15} strokeWidth={3} />
+          <Check size={15} strokeWidth={2.5} />
           Done
         </Button>
       </div>

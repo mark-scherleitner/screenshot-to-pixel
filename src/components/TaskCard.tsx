@@ -1,9 +1,9 @@
 import { Check, ListChecks, Play } from "lucide-react";
 import { Button } from "./Button";
 import { cn } from "@/lib/utils";
-import { NORTH_STARS, starVar, type Task } from "@/lib/focus-data";
+import { NORTH_STARS, type Task } from "@/lib/focus-data";
+import { starImage } from "@/lib/focus-images";
 import { useFocus } from "@/lib/focus-store";
-import type { CSSProperties } from "react";
 
 export function TaskCard({ task, badge }: { task: Task; badge?: string }) {
   const { toggleTask, startTask, activeId } = useFocus();
@@ -14,7 +14,7 @@ export function TaskCard({ task, badge }: { task: Task; badge?: string }) {
   return (
     <div
       className={cn(
-        "task-card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3",
+        "task-card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-3",
         task.done && "is-done",
         isActive && "is-active",
       )}
@@ -27,16 +27,20 @@ export function TaskCard({ task, badge }: { task: Task; badge?: string }) {
         className={cn("checkbox", task.done && "is-checked")}
         onClick={() => toggleTask(task.id)}
       >
-        <Check size={15} strokeWidth={3.2} />
+        <Check size={14} strokeWidth={3} />
       </button>
 
       <div className="min-w-0">
         <div className="flex items-center gap-2">
+          <img src={starImage(task.starId)} alt="" width={20} height={20} loading="lazy" className="ns-icon" />
           <span className="task-title t-heading truncate">{task.title}</span>
-          {badge ? <span className="t-label c-accent shrink-0">{badge}</span> : null}
+          {badge === "#1" ? (
+            <span className="signal-marker t-label tnum shrink-0">#1</span>
+          ) : badge ? (
+            <span className="t-label c-muted shrink-0">{badge}</span>
+          ) : null}
         </div>
         <div className="mt-1 flex items-center gap-2 t-small c-muted">
-          <span className="ns-dot" style={{ "--ns": starVar(task.starId) } as CSSProperties} />
           <span className="truncate">{star?.name}</span>
           {task.checklist.length > 0 ? (
             <span className="ml-1 inline-flex shrink-0 items-center gap-1 tnum">
@@ -54,7 +58,7 @@ export function TaskCard({ task, badge }: { task: Task; badge?: string }) {
         disabled={task.done}
         onClick={() => startTask(task.id)}
       >
-        <Play size={14} fill="currentColor" />
+        <Play size={13} fill="currentColor" />
       </Button>
     </div>
   );

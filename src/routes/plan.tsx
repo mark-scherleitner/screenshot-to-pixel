@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { CSSProperties } from "react";
-import { Chip } from "@/components/Chip";
 import { TaskCard } from "@/components/TaskCard";
-import { NORTH_STARS, starVar } from "@/lib/focus-data";
+import { NORTH_STARS } from "@/lib/focus-data";
+import { starImage } from "@/lib/focus-images";
 import { useFocus } from "@/lib/focus-store";
 
 export const Route = createFileRoute("/plan")({
@@ -28,19 +27,22 @@ function Plan() {
         <h1 className="t-display mt-2">Backlog</h1>
         <p className="c-muted mt-2">Everything waiting, grouped by North Star.</p>
       </header>
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-8 lg:grid-cols-3">
         {NORTH_STARS.map((star) => {
           const group = tasks.filter((t) => t.starId === star.id);
           return (
-            <section key={star.id} className="glass flex flex-col gap-4 p-5">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="t-title inline-flex min-w-0 items-center gap-2">
-                  <span className="ns-dot" style={{ "--ns": starVar(star.id) } as CSSProperties} />
+            <section key={star.id} className="flex min-w-0 flex-col">
+              <div className="flex items-center justify-between gap-3 px-1 pb-3">
+                <h2 className="t-title inline-flex min-w-0 items-center gap-3">
+                  <img src={starImage(star.id)} alt="" width={36} height={36} className="object-img w-9 shrink-0" />
                   <span className="truncate">{star.name}</span>
                 </h2>
-                <Chip>{group.filter((t) => !t.done).length} open</Chip>
+                <span className="t-label c-muted shrink-0">
+                  <span className="tnum">{group.filter((t) => !t.done).length}</span> open
+                </span>
               </div>
-              <div className="flex flex-col gap-3">
+              <div className="divider" />
+              <div className="flex flex-col">
                 {group.map((t) => (t.today ? <TaskCard key={t.id} task={t} badge="Today" /> : <TaskCard key={t.id} task={t} />))}
               </div>
             </section>

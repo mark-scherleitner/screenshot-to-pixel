@@ -43,7 +43,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent-soft);
+  --color-accent: var(--ice-soft);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -69,24 +69,24 @@
 :root {
   /* All visual values live in src/index.css; these map them onto the shared utility names. */
   --radius: var(--radius-md);
-  --background: var(--bg-from);
-  --foreground: var(--text);
-  --card: var(--surface-raised);
-  --card-foreground: var(--text);
-  --popover: var(--surface-raised);
-  --popover-foreground: var(--text);
-  --primary: var(--accent-strong);
-  --primary-foreground: var(--text-on-accent);
-  --secondary: var(--surface-raised);
-  --secondary-foreground: var(--text);
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--text-on-dark);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
   --muted: var(--surface-sunken);
-  --muted-foreground: var(--text-muted);
-  --accent-foreground: var(--text);
-  --destructive: var(--danger);
-  --destructive-foreground: var(--text-on-accent);
+  --muted-foreground: var(--ink-muted);
+  --accent-foreground: var(--ink);
+  --destructive: var(--signal-strong);
+  --destructive-foreground: var(--text-on-dark);
   --border: var(--hairline);
   --input: var(--hairline);
-  --ring: var(--accent-strong);
+  --ring: var(--ice-strong);
 }
 
 @layer base {

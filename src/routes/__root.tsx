@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,6 +14,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { FocusProvider } from "../lib/focus-store";
+import { IMAGES } from "../lib/focus-images";
+import { cn } from "../lib/utils";
 import { TopBar } from "../components/TopBar";
 
 function NotFoundComponent() {
@@ -97,12 +100,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap",
       },
     ],
   }),
@@ -128,16 +131,27 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const dark = useLocation({ select: (l) => l.pathname }) === "/focus";
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <FocusProvider>
         <div className="app-bg flex flex-col">
+          <img
+            src={dark ? IMAGES.bgFocus : IMAGES.bgToday}
+            alt=""
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            className={cn("app-photo", dark && "is-breathing")}
+          />
+          <div className={cn("app-veil", dark && "is-dark")} aria-hidden="true" />
           <TopBar />
           <main className="flex-1">
             <Outlet />
           </main>
+          <div className="grain" aria-hidden="true" />
         </div>
       </FocusProvider>
     </QueryClientProvider>

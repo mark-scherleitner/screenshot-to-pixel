@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { TimerDial } from "@/components/TimerDial";
 import { cn } from "@/lib/utils";
 import { formatTime } from "@/lib/focus-data";
+import { IMAGES } from "@/lib/focus-images";
 import { useFocus } from "@/lib/focus-store";
 
 export const Route = createFileRoute("/focus")({
@@ -58,25 +59,30 @@ function FocusScreen() {
   }, [running, setChromeHidden]);
 
   return (
-    <div className="relative flex min-h-[calc(100dvh-5rem)] flex-col items-center justify-center gap-6 px-4 py-6 text-center">
-      <div className="focus-ambient" aria-hidden="true" />
-
-      <div className="relative min-w-0 max-w-full">
-        <p className="t-label c-muted">Now focusing on</p>
-        <h1 className="t-display mt-2 truncate">{activeTask ? activeTask.title : "All done for today"}</h1>
+    <div className="on-dark relative flex min-h-[calc(100dvh-5rem)] flex-col items-center justify-center gap-5 px-4 py-4 text-center">
+      <div className="min-w-0 max-w-full">
+        <p className="t-label c-muted">Single-task focus</p>
+        <h1 className="t-display mt-2 truncate">{activeTask ? activeTask.title : "Pick a task to start"}</h1>
       </div>
 
-      <TimerDial seconds={seconds} className="focus-ring">
-        <div>
-          <div className="timer-huge tnum" role="timer" aria-label="Stopwatch">
-            {formatTime(seconds)}
+      {activeTask ? (
+        <TimerDial seconds={seconds} className="focus-ring">
+          <div>
+            <div className="timer" role="timer" aria-label="Stopwatch">
+              {formatTime(seconds)}
+            </div>
+            <div className="mt-3 inline-flex items-center gap-2 t-label c-muted">
+              <span className={cn("status-dot", running && "is-live")} />
+              {running ? "In flow" : "Paused"}
+            </div>
           </div>
-          <div className="t-label c-muted mt-3">{running ? "In flow" : "Paused"}</div>
-        </div>
-      </TimerDial>
+        </TimerDial>
+      ) : (
+        <img src={IMAGES.emptyFocus} alt="" width={640} height={640} className="empty-state" />
+      )}
 
       {activeTask && activeTask.checklist.length > 0 ? (
-        <div className="relative flex max-w-xl flex-wrap justify-center gap-3">
+        <div className="flex max-w-xl flex-wrap justify-center gap-3">
           {activeTask.checklist.map((s) => (
             <button
               key={s.id}
@@ -87,7 +93,7 @@ function FocusScreen() {
               onClick={() => toggleStep(activeTask.id, s.id)}
             >
               <span className={cn("checkbox", s.done && "is-checked")} aria-hidden="true">
-                <Check size={14} strokeWidth={3.2} />
+                <Check size={13} strokeWidth={3} />
               </span>
               {s.label}
             </button>
@@ -95,23 +101,18 @@ function FocusScreen() {
         </div>
       ) : null}
 
-      <div className="relative flex items-center gap-6">
-        <Button
-          variant="primary"
-          shape="round-lg"
-          shimmer
-          aria-label={running ? "Pause" : "Start"}
-          disabled={!activeTask}
-          onClick={toggleRunning}
-        >
-          {running ? <Pause size={30} fill="currentColor" /> : <Play size={30} fill="currentColor" />}
-        </Button>
-        <Button variant="secondary" shape="round-lg" aria-label="Done" disabled={!activeTask} onClick={completeActive}>
-          <Check size={30} strokeWidth={3} />
-        </Button>
-      </div>
+      {activeTask ? (
+        <div className="flex items-center gap-5">
+          <Button variant="signal" shape="round-lg" aria-label={running ? "Pause" : "Start"} onClick={toggleRunning}>
+            {running ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" />}
+          </Button>
+          <Button variant="secondary" shape="round" aria-label="Done" onClick={completeActive}>
+            <Check size={22} strokeWidth={2.5} />
+          </Button>
+        </div>
+      ) : null}
 
-      <div className={cn("fade-chrome relative flex flex-col items-center gap-4", chromeHidden && "is-hidden")}>
+      <div className={cn("fade-chrome flex flex-wrap items-center justify-center gap-x-6 gap-y-3", chromeHidden && "is-hidden")}>
         <p className="t-small c-muted">
           Up next: <span style={{ color: "var(--text)", fontWeight: "var(--weight-medium)" }}>{nextTask ? nextTask.title : "nothing, enjoy the quiet"}</span>
         </p>

@@ -34,3 +34,4 @@ use the editor.
 - Every visual value (colours, shadows, radii, blur, fonts, sizes, motion) is a CSS variable in `:root` of `src/index.css`, and component looks are classes in that same file; components never hard-code them. Why: the file is handed over and copied into another app as the single source of the design.
 - `src/styles.css` only imports `src/index.css` and maps its variables onto Tailwind names; use Tailwind utilities for layout only. Why: keeps the handover file self-contained.
 - App state is front-end only with demo data in `src/lib/focus-data.ts` and `src/lib/focus-store.tsx`; no backend or sign-in. Why: this project is a design sandbox.
+- Every picture the design uses is listed by its brief name in `src/lib/focus-images.ts`; components import from there, never from `src/assets` directly. Why: one place to swap pictures at handover.

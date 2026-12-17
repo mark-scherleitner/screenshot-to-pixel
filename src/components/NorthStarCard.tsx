@@ -1,26 +1,20 @@
-import { BookOpen, Compass, Mountain } from "lucide-react";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { starVar, WEEKDAYS, type NorthStar } from "@/lib/focus-data";
-
-const EMBLEMS = { 1: Mountain, 2: BookOpen, 3: Compass } as const;
+import { starImage } from "@/lib/focus-images";
 
 export function NorthStarCard({ star, openTasks }: { star: NorthStar; openTasks: number }) {
-  const Icon = EMBLEMS[star.id];
   const max = Math.max(...star.week, 1);
 
   return (
-    <article className="glass ns-card flex flex-col gap-6 p-6" style={{ "--ns": starVar(star.id) } as CSSProperties}>
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
-        <div className="ns-emblem">
-          <Icon size={26} strokeWidth={2.2} />
-        </div>
-        <div className="min-w-0">
-          <h2 className="t-title truncate">{star.name}</h2>
-          <p className="t-small c-muted">
-            {star.note} · {openTasks} open {openTasks === 1 ? "task" : "tasks"}
-          </p>
-        </div>
+    <article className="panel ns-card flex flex-col gap-6 px-6 pb-6" style={{ "--ns": starVar(star.id) } as CSSProperties}>
+      <img src={starImage(star.id)} alt="" width={512} height={512} className="ns-emblem" />
+      <div className="min-w-0">
+        <p className="t-label c-muted">{star.note}</p>
+        <h2 className="t-display mt-1 truncate">{star.name}</h2>
+        <p className="t-small c-muted mt-2">
+          <span className="tnum">{openTasks}</span> open {openTasks === 1 ? "task" : "tasks"}
+        </p>
       </div>
 
       <div>

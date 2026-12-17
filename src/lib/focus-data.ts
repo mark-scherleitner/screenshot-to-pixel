@@ -46,6 +46,8 @@ export const INITIAL_TASKS: Task[] = [
 export const INITIAL_SECONDS = 24 * 60 + 13;
 export const SESSION_SECONDS = 45 * 60;
 
+export const TODAY_LABEL = "Thursday, 17 December";
+
 export const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export function formatTime(total: number): string {

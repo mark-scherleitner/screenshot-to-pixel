@@ -6,6 +6,7 @@ import { Chip } from "@/components/Chip";
 import { DayRing } from "@/components/DayRing";
 import { cn } from "@/lib/utils";
 import { WEEKDAYS } from "@/lib/focus-data";
+import { IMAGES } from "@/lib/focus-images";
 
 type Tab = "week" | "history";
 
@@ -49,7 +50,7 @@ function Review() {
         <h1 className="t-display mt-2">Look back, then let go</h1>
       </header>
 
-      <div className="topbar mb-6 inline-flex gap-1 p-1" role="tablist" aria-label="Review">
+      <div className="tabs mb-6" role="tablist" aria-label="Review">
         <Link to="/review" search={{}} role="tab" aria-selected={current === "closeout"} className={cn("nav-tab", current === "closeout" && "is-active")}>
           Closeout
         </Link>
@@ -76,13 +77,13 @@ function Closeout() {
 
   return (
     <div className="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)]">
-      <section className="glass flex flex-col items-center gap-4 p-6 text-center">
+      <section className="flex flex-col items-center gap-4 p-6 text-center">
         <span className="t-label c-muted">Day score</span>
         <DayRing value={SCORE} total={100} caption="out of 100" showTotal={false} size={200} />
         <p className="t-small c-muted max-w-[14rem]">Based on tasks done, focus time and your first move.</p>
       </section>
 
-      <section className="glass flex min-w-0 flex-col gap-6 p-6">
+      <section className="panel flex min-w-0 flex-col gap-6 p-6">
         <div>
           <h2 className="t-heading">How did today feel?</h2>
           <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Day rating from 1 to 10">
@@ -124,8 +125,18 @@ function Closeout() {
           </div>
         </div>
 
+        <div className="divider" />
+
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+          <img src={IMAGES.aiOrb} alt="" width={56} height={56} loading="lazy" className="object-img w-14" />
+          <div className="min-w-0">
+            <h2 className="t-label c-muted">Coach note</h2>
+            <p className="mt-1">Your first move got the most focus time today. Start tomorrow the same way.</p>
+          </div>
+        </div>
+
         <div className="mt-auto flex justify-end">
-          <Button variant="primary" shimmer>
+          <Button variant="primary">
             <Sunrise size={15} />
             Prime tomorrow
           </Button>
@@ -137,7 +148,7 @@ function Closeout() {
 
 function Week() {
   return (
-    <section className="glass p-6">
+    <section className="panel p-6">
       <div className="flex items-baseline justify-between">
         <h2 className="t-title">This week</h2>
         <span className="t-small c-muted tnum">Average 77</span>
@@ -163,18 +174,16 @@ function Week() {
 
 function History() {
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col">
       {HISTORY.map((h) => (
-        <div key={h.day} className="task-card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-4">
+        <div key={h.day} className="task-card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-4">
           <div className="min-w-0">
             <div className="t-heading truncate">{h.day}</div>
             <div className="t-small c-muted">
               {h.done} tasks · rated {h.rating}/10
             </div>
           </div>
-          <Chip>
-            <span className="tnum">{h.score}</span>
-          </Chip>
+          <span className="t-heading tnum">{h.score}</span>
         </div>
       ))}
     </section>
