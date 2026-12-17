@@ -7,14 +7,24 @@ import { TaskCard } from "@/components/TaskCard";
 import { NORTH_STARS, TODAY_LABEL } from "@/lib/focus-data";
 import { IMAGES, starImage } from "@/lib/focus-images";
 import { useFocus } from "@/lib/focus-store";
+import { PlanMyDay } from "@/components/ai/PlanMyDay";
+import { AddTask } from "@/components/AddTask";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Today — Focus" },
-      { name: "description", content: "Your day at a glance: the first move, today's five tasks and the Focus Pod stopwatch." },
+      {
+        name: "description",
+        content:
+          "Your day at a glance: the first move, today's five tasks and the Focus Pod stopwatch.",
+      },
       { property: "og:title", content: "Today — Focus" },
-      { property: "og:description", content: "Your day at a glance: the first move, today's five tasks and the Focus Pod stopwatch." },
+      {
+        property: "og:description",
+        content:
+          "Your day at a glance: the first move, today's five tasks and the Focus Pod stopwatch.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -24,7 +34,7 @@ export const Route = createFileRoute("/")({
 
 function Today() {
   const { tasks, startTask } = useFocus();
-  const today = tasks.filter((t) => t.today).slice(0, 5);
+  const today = tasks.filter((t) => t.today);
   const done = today.filter((t) => t.done).length;
   const firstMove = today.find((t) => !t.done);
   const firstStar = firstMove ? NORTH_STARS.find((s) => s.id === firstMove.starId) : undefined;
@@ -63,7 +73,13 @@ function Today() {
             </div>
             <h2 className="t-display mt-5">{firstMove.title}</h2>
             <p className="c-muted mt-3 inline-flex items-center gap-2">
-              <img src={starImage(firstMove.starId)} alt="" width={20} height={20} className="ns-icon" />
+              <img
+                src={starImage(firstMove.starId)}
+                alt=""
+                width={20}
+                height={20}
+                className="ns-icon"
+              />
               {firstStar?.name} · Start here before anything else.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -93,12 +109,17 @@ function Today() {
         <section>
           <div className="flex items-baseline justify-between px-1 pb-3">
             <h2 className="t-label c-muted">Today's tasks</h2>
-            <span className="t-small c-muted tnum">{today.length} / 5 max</span>
+            <span className="t-small c-muted tnum">{today.length - done} / 5 open</span>
           </div>
           <div className="divider" />
+          <AddTask />
           <div className="flex flex-col">
             {today.map((t) =>
-              t.id === firstMove?.id ? <TaskCard key={t.id} task={t} badge="#1" /> : <TaskCard key={t.id} task={t} />,
+              t.id === firstMove?.id ? (
+                <TaskCard key={t.id} task={t} badge="#1" />
+              ) : (
+                <TaskCard key={t.id} task={t} />
+              ),
             )}
           </div>
         </section>
@@ -106,16 +127,7 @@ function Today() {
 
       <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
         <FocusPod />
-        <section className="panel grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-5">
-          <img src={IMAGES.aiOrb} alt="" width={64} height={64} loading="lazy" className="object-img w-16" />
-          <div className="min-w-0">
-            <h2 className="t-title">Plan my day</h2>
-            <p className="t-small c-muted mt-1">Line up today's tasks around your North Stars.</p>
-          </div>
-          <Button variant="secondary" className="col-span-2">
-            Plan my day
-          </Button>
-        </section>
+        <PlanMyDay />
       </div>
     </div>
   );

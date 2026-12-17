@@ -1,0 +1,169 @@
+/* AI layer — uses the Alpine Hardware tokens from index.css. */
+.ai-dialog.glass {
+  max-width: 30rem;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-3), var(--highlight-top);
+  color: var(--ink);
+  padding: 1.5rem;
+}
+.ai-field {
+  min-height: 2.6rem;
+}
+.ai-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  padding: 0.55rem 0;
+  color: inherit;
+  font: inherit;
+}
+.ai-link {
+  color: var(--ice-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ai-test.is-ok {
+  color: var(--ns-2);
+}
+.ai-test.is-error,
+.ai-error {
+  color: var(--signal-strong);
+}
+.ai-spin {
+  animation: ai-spin 0.9s linear infinite;
+}
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ai-shimmer {
+  display: block;
+  height: 2.4rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--surface-sunken) 0%,
+    rgba(255, 255, 255, 0.85) 50%,
+    var(--surface-sunken) 100%
+  );
+  background-size: 200% 100%;
+  box-shadow: var(--shadow-inset);
+  animation: ai-shimmer 1.3s ease-in-out infinite;
+}
+@keyframes ai-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.ai-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.ai-step.is-off {
+  opacity: 0.5;
+}
+.ai-step input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--ice-strong);
+}
+
+/* ---- Coach chat ---- */
+.ai-chat-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1.1rem 0.35rem 0.35rem;
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  background: var(--texture-brushed), var(--alu);
+  border: 1px solid var(--alu-border);
+  box-shadow: var(--shadow-3), var(--highlight-top);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+.ai-chat-fab:hover {
+  transform: translateY(-2px);
+}
+.ai-chat-fab:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-1);
+}
+.ai-chat-fab img {
+  width: 40px;
+  height: 40px;
+}
+
+.ai-chat {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 2.5rem));
+  height: min(34rem, calc(100vh - 7rem));
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-3), var(--highlight-top);
+  animation: ai-rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ai-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.ai-chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+.ai-msg {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.ai-msg.is-user {
+  align-self: flex-end;
+  color: var(--text-on-dark);
+  background: var(--texture-brushed), var(--alu-dark);
+  box-shadow: var(--shadow-1);
+}
+.ai-action {
+  justify-content: flex-start;
+  max-width: 100%;
+}
+.ai-action:disabled {
+  opacity: 0.6;
+}
+.ai-header-btn img {
+  width: 22px;
+  height: 22px;
+}
+.ai-plan-item .btn {
+  padding-inline: 0.6rem;
+}

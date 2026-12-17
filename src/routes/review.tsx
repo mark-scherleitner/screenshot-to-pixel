@@ -7,6 +7,8 @@ import { DayRing } from "@/components/DayRing";
 import { cn } from "@/lib/utils";
 import { WEEKDAYS } from "@/lib/focus-data";
 import { IMAGES } from "@/lib/focus-images";
+import { useFocus } from "@/lib/focus-store";
+import { AiCoachNote } from "@/components/ai/AiCoachNote";
 
 type Tab = "week" | "history";
 
@@ -18,9 +20,17 @@ export const Route = createFileRoute("/review")({
   head: () => ({
     meta: [
       { title: "Review — Focus" },
-      { name: "description", content: "Close out the day with a score and a rating, then look back over the week and your history." },
+      {
+        name: "description",
+        content:
+          "Close out the day with a score and a rating, then look back over the week and your history.",
+      },
       { property: "og:title", content: "Review — Focus" },
-      { property: "og:description", content: "Close out the day with a score and a rating, then look back over the week and your history." },
+      {
+        property: "og:description",
+        content:
+          "Close out the day with a score and a rating, then look back over the week and your history.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -51,13 +61,31 @@ function Review() {
       </header>
 
       <div className="tabs mb-6" role="tablist" aria-label="Review">
-        <Link to="/review" search={{}} role="tab" aria-selected={current === "closeout"} className={cn("nav-tab", current === "closeout" && "is-active")}>
+        <Link
+          to="/review"
+          search={{}}
+          role="tab"
+          aria-selected={current === "closeout"}
+          className={cn("nav-tab", current === "closeout" && "is-active")}
+        >
           Closeout
         </Link>
-        <Link to="/review" search={{ tab: "week" }} role="tab" aria-selected={current === "week"} className={cn("nav-tab", current === "week" && "is-active")}>
+        <Link
+          to="/review"
+          search={{ tab: "week" }}
+          role="tab"
+          aria-selected={current === "week"}
+          className={cn("nav-tab", current === "week" && "is-active")}
+        >
           Week
         </Link>
-        <Link to="/review" search={{ tab: "history" }} role="tab" aria-selected={current === "history"} className={cn("nav-tab", current === "history" && "is-active")}>
+        <Link
+          to="/review"
+          search={{ tab: "history" }}
+          role="tab"
+          aria-selected={current === "history"}
+          className={cn("nav-tab", current === "history" && "is-active")}
+        >
           History
         </Link>
       </div>
@@ -70,6 +98,11 @@ function Review() {
 }
 
 function Closeout() {
+  const { tasks } = useFocus();
+  const todayTasks = tasks.filter((t) => t.today);
+  const score = todayTasks.length
+    ? Math.round((todayTasks.filter((t) => t.done).length / todayTasks.length) * 100)
+    : SCORE;
   const [rating, setRating] = useState(7);
   const [picked, setPicked] = useState<string[]>(["Plus 1"]);
   const toggle = (label: string) =>
@@ -79,14 +112,20 @@ function Closeout() {
     <div className="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)]">
       <section className="flex flex-col items-center gap-4 p-6 text-center">
         <span className="t-label c-muted">Day score</span>
-        <DayRing value={SCORE} total={100} caption="out of 100" showTotal={false} size={200} />
-        <p className="t-small c-muted max-w-[14rem]">Based on tasks done, focus time and your first move.</p>
+        <DayRing value={score} total={100} caption="out of 100" showTotal={false} size={200} />
+        <p className="t-small c-muted max-w-[14rem]">
+          Based on tasks done, focus time and your first move.
+        </p>
       </section>
 
       <section className="panel flex min-w-0 flex-col gap-6 p-6">
         <div>
           <h2 className="t-heading">How did today feel?</h2>
-          <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Day rating from 1 to 10">
+          <div
+            className="mt-3 flex flex-wrap gap-2"
+            role="radiogroup"
+            aria-label="Day rating from 1 to 10"
+          >
             {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
               <button
                 key={n}
@@ -127,13 +166,12 @@ function Closeout() {
 
         <div className="divider" />
 
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
-          <img src={IMAGES.aiOrb} alt="" width={56} height={56} loading="lazy" className="object-img w-14" />
-          <div className="min-w-0">
-            <h2 className="t-label c-muted">Coach note</h2>
-            <p className="mt-1">Your first move got the most focus time today. Start tomorrow the same way.</p>
-          </div>
-        </div>
+        <AiCoachNote
+          score={score}
+          rating={rating}
+          helped={picked.filter((l) => PLUS.includes(l))}
+          hurt={picked.filter((l) => MINUS.includes(l))}
+        />
 
         <div className="mt-auto flex justify-end">
           <Button variant="primary">
@@ -157,7 +195,10 @@ function Week() {
         {WEEK_SCORES.map((v, i) => (
           <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
             <span className="t-small c-muted tnum">{v > 0 ? v : "–"}</span>
-            <div className={cn("mini-bar w-full", v === 0 && "is-dim")} style={{ flex: "none", height: `${Math.max(v, 4) * 0.8}%` }} />
+            <div
+              className={cn("mini-bar w-full", v === 0 && "is-dim")}
+              style={{ flex: "none", height: `${Math.max(v, 4) * 0.8}%` }}
+            />
           </div>
         ))}
       </div>
@@ -176,7 +217,10 @@ function History() {
   return (
     <section className="flex flex-col">
       {HISTORY.map((h) => (
-        <div key={h.day} className="task-card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-4">
+        <div
+          key={h.day}
+          className="task-card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-4"
+        >
           <div className="min-w-0">
             <div className="t-heading truncate">{h.day}</div>
             <div className="t-small c-muted">

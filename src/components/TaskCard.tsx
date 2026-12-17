@@ -1,4 +1,5 @@
-import { Check, ListChecks, Play } from "lucide-react";
+import { Check, ListChecks, Play, Sparkles } from "lucide-react";
+import { openBreakdown } from "./ai/ai-ui";
 import { Button } from "./Button";
 import { cn } from "@/lib/utils";
 import { NORTH_STARS, type Task } from "@/lib/focus-data";
@@ -14,7 +15,7 @@ export function TaskCard({ task, badge }: { task: Task; badge?: string }) {
   return (
     <div
       className={cn(
-        "task-card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-3",
+        "task-card grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2 px-3 py-3",
         task.done && "is-done",
         isActive && "is-active",
       )}
@@ -32,7 +33,14 @@ export function TaskCard({ task, badge }: { task: Task; badge?: string }) {
 
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <img src={starImage(task.starId)} alt="" width={20} height={20} loading="lazy" className="ns-icon" />
+          <img
+            src={starImage(task.starId)}
+            alt=""
+            width={20}
+            height={20}
+            loading="lazy"
+            className="ns-icon"
+          />
           <span className="task-title t-heading truncate">{task.title}</span>
           {badge === "#1" ? (
             <span className="signal-marker t-label tnum shrink-0">#1</span>
@@ -50,6 +58,17 @@ export function TaskCard({ task, badge }: { task: Task; badge?: string }) {
           ) : null}
         </div>
       </div>
+
+      <Button
+        shape="round-sm"
+        variant="ghost"
+        aria-label={`Break ${task.title} down with AI`}
+        title="Break it down with AI"
+        disabled={task.done}
+        onClick={() => openBreakdown(task.id)}
+      >
+        <Sparkles size={14} />
+      </Button>
 
       <Button
         shape="round-sm"

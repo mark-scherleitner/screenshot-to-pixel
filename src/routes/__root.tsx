@@ -17,6 +17,7 @@ import { FocusProvider } from "../lib/focus-store";
 import { IMAGES } from "../lib/focus-images";
 import { cn } from "../lib/utils";
 import { TopBar } from "../components/TopBar";
+import { AiDialogs } from "../components/ai/AiDialogs";
 
 function NotFoundComponent() {
   return (
@@ -87,10 +88,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Focus" },
-      { name: "description", content: "Focus is a calm productivity app for doing the one thing that matters today." },
+      {
+        name: "description",
+        content: "Focus is a calm productivity app for doing the one thing that matters today.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Focus" },
-      { property: "og:description", content: "Focus is a calm productivity app for doing the one thing that matters today." },
+      {
+        property: "og:description",
+        content: "Focus is a calm productivity app for doing the one thing that matters today.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -151,6 +158,7 @@ function RootComponent() {
           <main className="flex-1">
             <Outlet />
           </main>
+          <AiDialogs />
           <div className="grain" aria-hidden="true" />
         </div>
       </FocusProvider>
